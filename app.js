@@ -35,27 +35,43 @@
   }
   const finalState = () => paint(99);
 
-  // на телефоне текст стоит наверху, а картинку опускаем так, чтобы крыша дома начиналась под кнопками
-  function fitMedia() {
-    if (!mqMobile.matches || !mqTall.matches) { media.style.transform = ''; media.style.removeProperty('--fade'); return; }
+  // на телефоне текст стоит наверху, а картинку опускаем так, чтобы крыша дома начиналась под кнопками.
+  // Считаем по раскладке (offsetTop/offsetHeight), а не по экрану: анимация появления текста не сбивает расчёт.
+  // Пересчитываем только при смене ширины (поворот телефона), а не когда браузер прячет адресную строку.
+  let fitW = 0, fitShift = -1;
+  function fitMedia(force) {
+    if (!mqMobile.matches || !mqTall.matches) {
+      fitW = 0; fitShift = -1; media.style.transform = ''; media.style.removeProperty('--fade'); root.style.removeProperty('--hero-h'); return;
+    }
+    if (!force && innerWidth === fitW) return;
+    fitW = innerWidth;
+    root.style.setProperty('--hero-h', Math.max(560, innerHeight) + 'px');
     const W = hero.clientWidth, H = hero.clientHeight, vh = Math.max(H, W * 1920 / 1080);
     const roof = (H - vh) / 2 + 0.275 * vh;                         // верх крыши в кадре
-    const textBottom = copy.getBoundingClientRect().bottom - hero.getBoundingClientRect().top;
-    const shift = Math.max(0, Math.min(0.32 * H, textBottom + 26 - roof));
-    media.style.transform = shift ? `translate3d(0,${Math.round(shift)}px,0)` : '';
+    const textBottom = copy.offsetTop + copy.offsetHeight;
+    const shift = Math.round(Math.max(0, Math.min(0.32 * H, textBottom + 26 - roof)));
+    if (shift === fitShift) return;
+    fitShift = shift;
+    media.style.transform = shift ? `translate3d(0,${shift}px,0)` : '';
     media.style.setProperty('--fade', Math.round(Math.min(220, 60 + shift * 0.6)) + 'px');
   }
 
+  // под видео лежит картинка того же кадра и того же размера: пока видео грузится — видна она, без скачков масштаба
+  const still = $('#heroStill');
+  const showVideo = () => video.classList.add('is-on');
+  video.addEventListener('playing', showVideo);
   function setVideo() {
     const m = mqTall.matches ? 'mobile' : 'desktop';
     if (m === tag) return; tag = m;
-    if (reduce) { video.removeAttribute('src'); video.poster = `assets/img/poster_${m}.webp?v=6`; finalState(); return; }
-    video.poster = `assets/img/first_${m}.webp?v=6`;
-    video.innerHTML = `<source src="assets/video/hero_${m}.webm?v=6" type="video/webm"><source src="assets/video/hero_${m}.mp4?v=6" type="video/mp4">`;
+    video.classList.remove('is-on');
+    const fallback = () => { still.src = `assets/img/poster_${m}.webp?v=7`; video.classList.remove('is-on'); finalState(); };
+    if (reduce) { video.removeAttribute('src'); video.innerHTML = ''; fallback(); return; }
+    still.src = `assets/img/first_${m}.webp?v=7`;
+    video.innerHTML = `<source src="assets/video/hero_${m}.webm?v=7" type="video/webm"><source src="assets/video/hero_${m}.mp4?v=7" type="video/mp4">`;
     video.load();
     paint(0);
     const p = video.play();
-    if (p && p.catch) p.catch(() => { video.poster = `assets/img/poster_${m}.webp?v=6`; finalState(); });
+    if (p && p.catch) p.catch(fallback);   // экономия заряда на iPhone и т.п. — показываем финальный кадр
   }
   let raf = 0, heroVisible = true;
   const loop = () => { paint(video.currentTime); raf = heroVisible ? requestAnimationFrame(loop) : 0; };
@@ -63,15 +79,21 @@
   video.addEventListener('play', () => { replay.hidden = true; start(); });
   video.addEventListener('pause', () => cancelAnimationFrame(raf));
   video.addEventListener('ended', () => { cancelAnimationFrame(raf); finalState(); replay.hidden = false; });
-  video.addEventListener('error', finalState, true);
+  video.addEventListener('error', () => { video.classList.remove('is-on'); still.src = `assets/img/poster_${tag}.webp?v=7`; finalState(); }, true);
   video.addEventListener('seeked', () => paint(video.currentTime));
   replay.addEventListener('click', () => { video.currentTime = 0; video.play(); });
   new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; heroVisible ? start() : cancelAnimationFrame(raf); }).observe(hero);
   setVideo();
-  const onLayout = () => { setVideo(); paint(video.currentTime || 0); fitMedia(); };
+  const onLayout = () => { setVideo(); paint(video.currentTime || 0); fitMedia(true); };
   mqMobile.addEventListener('change', onLayout); mqTall.addEventListener('change', onLayout);
-  let rT = 0; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(fitMedia, 120); });
-  fitMedia(); document.fonts && document.fonts.ready.then(fitMedia);
+  let rT = 0; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => fitMedia(), 150); });
+  addEventListener('orientationchange', () => setTimeout(() => fitMedia(true), 300));
+  // картинка проявляется, когда шрифт загружен и место под неё посчитано окончательно — без прыжка после загрузки шрифта
+  let ready = false;
+  const reveal = () => { if (ready) return; ready = true; fitMedia(true); hero.classList.add('media-ready'); };
+  fitMedia(true);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reveal); else reveal();
+  setTimeout(reveal, 1500);
 
   /* ---------- шапка ---------- */
   const hdr = $('#hdr');
