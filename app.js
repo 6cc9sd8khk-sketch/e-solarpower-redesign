@@ -49,13 +49,13 @@
   function setVideo() {
     const m = mqTall.matches ? 'mobile' : 'desktop';
     if (m === tag) return; tag = m;
-    if (reduce) { video.removeAttribute('src'); video.poster = `assets/img/poster_${m}.webp?v=4`; finalState(); return; }
-    video.poster = `assets/img/first_${m}.webp?v=4`;
-    video.innerHTML = `<source src="assets/video/hero_${m}.webm?v=4" type="video/webm"><source src="assets/video/hero_${m}.mp4?v=4" type="video/mp4">`;
+    if (reduce) { video.removeAttribute('src'); video.poster = `assets/img/poster_${m}.webp?v=6`; finalState(); return; }
+    video.poster = `assets/img/first_${m}.webp?v=6`;
+    video.innerHTML = `<source src="assets/video/hero_${m}.webm?v=6" type="video/webm"><source src="assets/video/hero_${m}.mp4?v=6" type="video/mp4">`;
     video.load();
     paint(0);
     const p = video.play();
-    if (p && p.catch) p.catch(() => { video.poster = `assets/img/poster_${m}.webp?v=4`; finalState(); });
+    if (p && p.catch) p.catch(() => { video.poster = `assets/img/poster_${m}.webp?v=6`; finalState(); });
   }
   let raf = 0, heroVisible = true;
   const loop = () => { paint(video.currentTime); raf = heroVisible ? requestAnimationFrame(loop) : 0; };
