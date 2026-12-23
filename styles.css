@@ -17,7 +17,8 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{font-family:Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+html.locked,html.locked body{overflow:hidden}
+body{-webkit-tap-highlight-color:transparent;font-family:Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 input{font:inherit;color:inherit}
@@ -120,6 +121,7 @@ input{font:inherit;color:inherit}
 /* ---------- первый экран ---------- */
 .hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;isolation:isolate;background:#06080d}
 .hero__media{position:absolute;inset:0;z-index:-2}
+.hero__media::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:22%;background:linear-gradient(rgba(6,8,13,0),#06080d);pointer-events:none}
 .hero__video{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;background:#06080d center/cover no-repeat}
 .hero__shade{position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:linear-gradient(0deg,rgba(3,5,9,.38) 0%,rgba(3,5,9,0) 24%)}
@@ -127,8 +129,8 @@ input{font:inherit;color:inherit}
 .hero__title{position:absolute;left:var(--col);right:var(--pad);top:max(calc(var(--hdr) + 24px),15vh);
   font-size:min(5.4vw,9.6vh);line-height:.98;letter-spacing:-.015em;font-weight:300}
 .hero__title span{display:block}
-.hero__title .t1{color:var(--t1);transition:color .4s}
-.hero__title .t2{color:var(--t2);font-weight:600;transition:color .4s}
+.hero__title .t1{color:var(--t1)}
+.hero__title .t2{color:var(--t2);font-weight:600}
 .hero__title .t2 span{display:inline}
 .hero__title .no{text-shadow:0 0 calc(var(--glow)*40px) rgba(246,162,58,calc(var(--glow)*.9)),0 0 calc(var(--glow)*90px) rgba(246,162,58,calc(var(--glow)*.5))}
 .hero__title .t1,.hero__title .t2{opacity:0;transform:translateY(18px);animation:rise 1.1s var(--ease) forwards}
@@ -187,7 +189,7 @@ input{font:inherit;color:inherit}
 
 /* ---------- мобильное меню ---------- */
 .drawer{place-items:stretch end;padding:0}
-.drawer__box{width:min(420px,100%);height:100%;overflow:auto;background:#0a0d13;padding:16px 20px 40px;display:flex;flex-direction:column;gap:14px;animation:slide .3s var(--ease)}
+.drawer__box{width:min(420px,100%);height:100%;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#0a0d13;padding:16px 20px 40px;display:flex;flex-direction:column;gap:14px;animation:slide .3s var(--ease)}
 @keyframes slide{from{transform:translateX(30px);opacity:0}}
 .drawer__box>*{flex-shrink:0}
 .drawer__top{display:flex;align-items:center;justify-content:space-between;height:48px}
@@ -250,6 +252,31 @@ input{font:inherit;color:inherit}
   .fab__btn span{display:none}
   .fab{bottom:calc(16px + env(safe-area-inset-bottom))}
   .drop{display:none!important}
+  /* на телефоне никакого «стекла» поверх играющего видео — оно пересчитывается каждый кадр и тормозит */
+  .hdr.is-solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,8,13,.95)}
+  .btn--ghost{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,7,11,.4)}
+  .fab__btn{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(14,18,26,.94)}
+  .fab__menu{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0d1118}
+  .modal,.drawer{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(2,3,6,.78)}
+  .hero__sub{text-shadow:none}
+  .nav__link{text-shadow:none}
+  /* iPhone не приближает страницу при фокусе на поле, только если шрифт ≥16px */
+  input,.form input,.search input[type=search],.mega__search input{font-size:16px}
+  .hdr__in{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
+}
+/* планшет: кнопки не растягиваются на всю ширину */
+@media (min-width:600px) and (max-width:1023px), (min-width:600px) and (max-aspect-ratio:4/5){
+  .hero__btns{max-width:520px}
+  .hero__sub{max-width:560px}
+}
+/* телефон боком: низкий экран, горизонтальное видео, компактный текст */
+@media (max-width:1023px) and (orientation:landscape) and (max-height:560px){
+  .hero{min-height:0;padding-bottom:max(18px,env(safe-area-inset-bottom));padding-left:max(var(--pad),env(safe-area-inset-left))}
+  .hero__title{font-size:min(7vw,11vh);margin-bottom:12px}
+  .hero__sub{display:none}
+  .hero__btns{max-width:430px}
+  .hero__btns .btn{height:44px}
+  .hero__shade{background:linear-gradient(0deg,rgba(3,5,9,.8) 0%,rgba(3,5,9,.4) 35%,rgba(3,5,9,0) 60%)}
 }
 
 @media (prefers-reduced-motion:reduce){
