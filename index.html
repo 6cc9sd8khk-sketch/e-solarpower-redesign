@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Технолайн — солнечные электростанции для дома и бизнеса</title>
+<meta name="description" content="Солнечные электростанции для дома и бизнеса. Подберём, привезём, установим по всей России.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#05070b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/first_desktop.webp" media="(min-aspect-ratio: 4/5)">
+<link rel="preload" as="image" href="assets/img/first_mobile.webp" media="(max-aspect-ratio: 4/5)">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-compare" viewBox="0 0 24 24"><path d="M5 20V11M10 20V5M15 20v-6M20 20V8"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.3 11h10.8l2-8H6.4"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.3 7.5-5.3s6.3 1.7 7.5 5.3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path d="M20.5 4.5L3.5 11l5.6 2.1L18 7.3l-7 7 .2 5.2 3.1-3.3 3.9 2.9z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 7.5h7M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15h.01"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-burger" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4.5v4h4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 7.5l8-4 8 4v9l-8 4-8-4z"/><path d="M4 7.5l8 4 8-4M12 11.5v9"/></symbol>
+</svg>
+
+<!-- ============ ШАПКА ============ -->
+<header class="hdr" id="hdr">
+  <div class="hdr__in">
+    <a class="logo" href="#" aria-label="Технолайн — на главную">
+      <img src="assets/img/logo.png" width="480" height="116" alt="Технолайн — решения для автономного и резервного электроснабжения">
+    </a>
+
+    <nav class="nav" aria-label="Основное меню">
+      <div class="nav__item has-drop" data-drop="catalog">
+        <button class="nav__link" aria-expanded="false" aria-controls="drop-catalog">Каталог <svg class="ic ic--s"><use href="#i-down"/></svg></button>
+      </div>
+      <a class="nav__link" href="https://e-solarpower.ru/solar/solnechnye-elektrostancii-dlya-doma-i-dachi/">Готовые станции</a>
+      <div class="nav__item has-drop" data-drop="calc">
+        <button class="nav__link" aria-expanded="false" aria-controls="drop-calc">Калькуляторы <svg class="ic ic--s"><use href="#i-down"/></svg></button>
+      </div>
+      <a class="nav__link p3" href="https://e-solarpower.ru/nashi-raboty">Объекты</a>
+      <a class="nav__link p3" href="https://e-solarpower.ru/montazh-i-ustanovka/">Монтаж</a>
+      <a class="nav__link p2" href="https://e-solarpower.ru/shippay/">Доставка и оплата</a>
+      <div class="nav__item has-drop" data-drop="more">
+        <button class="nav__link" aria-expanded="false" aria-controls="drop-more">Ещё <svg class="ic ic--s"><use href="#i-down"/></svg></button>
+      </div>
+    </nav>
+
+    <div class="hdr__right">
+      <div class="phone has-drop" data-drop="contacts">
+        <a class="phone__num" href="tel:88043334304">8 (804) 333-43-04</a>
+        <button class="phone__sub" aria-expanded="false" aria-controls="drop-contacts">Бесплатно · 8:00–22:00 <svg class="ic ic--s"><use href="#i-down"/></svg></button>
+      </div>
+
+      <div class="tools">
+        <button class="tool" data-open="search" aria-label="Поиск по каталогу"><svg class="ic"><use href="#i-search"/></svg></button>
+        <a class="tool t-hide" href="https://e-solarpower.ru/compare/" aria-label="Сравнение"><svg class="ic"><use href="#i-compare"/></svg><b class="badge" data-count="compare">0</b></a>
+        <a class="tool t-hide" href="https://e-solarpower.ru/wishlist/" aria-label="Избранное"><svg class="ic"><use href="#i-heart"/></svg><b class="badge" data-count="fav">0</b></a>
+        <a class="tool" href="https://e-solarpower.ru/cart/" aria-label="Корзина"><svg class="ic"><use href="#i-cart"/></svg><b class="badge" data-count="cart">0</b></a>
+        <div class="has-drop t-hide" data-drop="account">
+          <button class="tool" aria-label="Личный кабинет" aria-expanded="false" aria-controls="drop-account"><svg class="ic"><use href="#i-user"/></svg></button>
+        </div>
+        <a class="tool tool--m" href="tel:88043334304" aria-label="Позвонить"><svg class="ic"><use href="#i-phone"/></svg></a>
+        <button class="tool tool--m" data-open="drawer" aria-label="Меню"><svg class="ic"><use href="#i-burger"/></svg></button>
+      </div>
+
+      <a class="btn btn--ghost btn--sm hdr__cta" href="https://e-solarpower.ru/zayavka-na-raschet-solnechnoy-elektrostancii/">Подобрать</a>
+    </div>
+  </div>
+
+  <!-- выпадашки -->
+  <div class="drop drop--wide" id="drop-catalog" hidden>
+    <div class="mega">
+      <aside class="mega__side">
+        <p class="eyebrow">Не знаете, что выбрать?</p>
+        <p class="mega__lead">Ответьте на 5 вопросов — инженер соберёт станцию под ваш дом и бюджет.</p>
+        <a class="btn btn--accent btn--sm" href="https://e-solarpower.ru/zayavka-na-raschet-solnechnoy-elektrostancii/">Подобрать станцию <svg class="ic ic--s"><use href="#i-arrow"/></svg></a>
+        <form class="mega__search" action="https://e-solarpower.ru/index.php" method="get" role="search">
+          <input type="hidden" name="dispatch" value="products.search">
+          <svg class="ic"><use href="#i-search"/></svg>
+          <input name="q" type="search" placeholder="Найти в каталоге" aria-label="Найти в каталоге">
+        </form>
+      </aside>
+      <div class="mega__grid">
+        <div class="mcol"><a class="mcol__h" href="https://e-solarpower.ru/solar/solnechnye-elektrostancii-dlya-doma-i-dachi/">Готовые электростанции</a>
+          <a href="https://e-solarpower.ru/solar/solnechnye-elektrostancii-dlya-doma-i-dachi/">Для дома и дачи</a>
+          <a href="https://e-solarpower.ru/solar/solnechnye-elektrostancii-dlya-predpriyatiy/">Для бизнеса</a>
+          <a href="https://e-solarpower.ru/solar/solnechnye-elektrostancii-dlya-avtodroma-i-katera/">Для автодома и катера</a></div>
+        <div class="mcol"><a class="mcol__h" href="https://e-solarpower.ru/solar/solar-panels/">Солнечные панели</a>
+          <a href="https://e-solarpower.ru/solar/solar-panels/mono-panel/">Монокристаллические</a>
+          <a href="https://e-solarpower.ru/solar/solar-panels/flex-panel/">Гибкие</a>
+          <a href="https://e-solarpower.ru/solar/solar-panels/raskladnye-solnechnye-paneli/">Портативные</a>
+          <a href="https://e-solarpower.ru/solar/montazh-sb/">Крепления и монтаж</a></div>
+        <div class="mcol"><a class="mcol__h" href="https://e-solarpower.ru/solar/inverter/">Инверторы</a>
+          <a href="https://e-solarpower.ru/solar/inverter/hybrid-inv/">Гибридные</a>
+          <a href="https://e-solarpower.ru/solar/inverter/ongrid-inv/">Сетевые</a>
+          <a href="https://e-solarpower.ru/solar/inverter/offgrid-inv/">Автономные</a>
+          <a href="https://e-solarpower.ru/solar/inverter/udalennyy-monitoring/">Удалённый мониторинг</a></div>
+        <div class="mcol"><a class="mcol__h" href="https://e-solarpower.ru/batteries/">Аккумуляторы</a>
+          <a href="https://e-solarpower.ru/batteries/lifepo4/">LiFePO4</a>
+          <a href="https://e-solarpower.ru/batteries/agm-bat/">AGM</a>
+          <a href="https://e-solarpower.ru/batteries/hel-bat/">Гелевые</a>
+          <a href="https://e-solarpower.ru/batteries/zaryadnye-ustroystva/">Зарядные устройства</a></div>
+        <div class="mcol"><a class="mcol__h" href="https://e-solarpower.ru/solar/chg-ctrl/">Контроллеры заряда</a>
+          <a href="https://e-solarpower.ru/solar/chg-ctrl/mppt-ctrl/">MPPT</a>
+          <a href="https://e-solarpower.ru/solar/chg-ctrl/pwm-ctrl/">ШИМ</a>
+          <a class="mcol__h" href="https://e-solarpower.ru/protective-equipment/">Кабели и защита</a></div>
+        <div class="mcol"><a class="mcol__h" href="https://e-solarpower.ru/ups/">ИБП и стабилизаторы</a>
+          <a href="https://e-solarpower.ru/ups/sistemy-energobezopasnosti/">ИБП для котла</a>
+          <a href="https://e-solarpower.ru/ups/ibpdlydoma/">ИБП для дома и офиса</a>
+          <a href="https://e-solarpower.ru/stab/">Стабилизаторы</a></div>
+        <div class="mcol"><a class="mcol__h" href="https://e-solarpower.ru/teplovye-nasosy/">Тепло и вода</a>
+          <a href="https://e-solarpower.ru/teplovye-nasosy/">Тепловые насосы</a>
+          <a href="https://e-solarpower.ru/solar-kollektors/">Солнечное отопление и ГВС</a>
+          <a href="https://e-solarpower.ru/vodonagrevateli/">Водонагреватели</a>
+          <a href="https://e-solarpower.ru/elektricheskie-konvektory/">Конвекторы</a></div>
+        <div class="mcol"><a class="mcol__h" href="https://e-solarpower.ru/solar-mobile/">Портативное</a>
+          <a href="https://e-solarpower.ru/solar-mobile/solar-station/">Портативные электростанции</a>
+          <a href="https://e-solarpower.ru/solar-mobile/solar-charge/">Солнечные зарядки</a>
+          <a href="https://e-solarpower.ru/svetilniki-na-solnechnyh-batareyah/">Солнечные светильники</a>
+          <a href="https://e-solarpower.ru/osushiteli-vozduha/">Осушители и вентиляция</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="drop" id="drop-calc" hidden>
+    <ul class="list">
+      <li><a href="https://e-solarpower.ru/kalkulyator-vyrabotki-sb/"><svg class="ic"><use href="#i-calc"/></svg><span><b>Выработка и окупаемость</b><small>Сколько даст станция в вашем городе — по данным NASA</small></span></a></li>
+      <li><a href="https://e-solarpower.ru/kalkulyator-energopotrebleniya/"><svg class="ic"><use href="#i-calc"/></svg><span><b>Энергопотребление дома</b><small>Сколько кВт·ч нужно на ваши приборы</small></span></a></li>
+      <li><a href="https://e-solarpower.ru/kalkulyator-teplovyh-nasosov/"><svg class="ic"><use href="#i-calc"/></svg><span><b>Тепловой насос</b><small>Мощность под площадь и утепление</small></span></a></li>
+      <li class="list__sep"><a href="https://e-solarpower.ru/zayavka-na-raschet-solnechnoy-elektrostancii/"><svg class="ic"><use href="#i-arrow"/></svg><span><b>Расчёт под ключ</b><small>Инженер посчитает станцию за вас</small></span></a></li>
+    </ul>
+  </div>
+
+  <div class="drop" id="drop-more" hidden>
+    <ul class="list list--plain">
+      <li class="m-p3"><a href="https://e-solarpower.ru/nashi-raboty">Объекты</a></li>
+      <li class="m-p3"><a href="https://e-solarpower.ru/montazh-i-ustanovka/">Монтаж</a></li>
+      <li class="m-p2"><a href="https://e-solarpower.ru/shippay/">Доставка и оплата</a></li>
+      <li><a href="https://e-solarpower.ru/o-kompanii/">О компании</a></li>
+      <li><a href="https://e-solarpower.ru/discussion/?thread_id=604">Отзывы</a></li>
+      <li><a href="https://e-solarpower.ru/optovikam/">Оптовикам</a></li>
+      <li><a href="https://e-solarpower.ru/warranty/">Гарантия и сервис</a></li>
+      <li><a href="https://e-solarpower.ru/pokupka-v-rassrochku">Рассрочка</a></li>
+      <li><a href="https://e-solarpower.ru/promotions">Акции</a></li>
+      <li><a href="https://e-solarpower.ru/faq/">Блог</a></li>
+      <li><a href="https://e-solarpower.ru/contacts/">Контакты</a></li>
+    </ul>
+  </div>
+
+  <div class="drop drop--right" id="drop-contacts" hidden>
+    <div class="contacts">
+      <a class="contacts__big" href="tel:88043334304">8 (804) 333-43-04<small>Бесплатно по России</small></a>
+      <a class="contacts__big" href="tel:+74232783338">+7 (423) 278-33-38<small>Владивосток</small></a>
+      <p class="contacts__hours">Ежедневно с 8:00 до 22:00</p>
+      <button class="btn btn--accent btn--sm btn--block" data-open="callback">Перезвоните мне</button>
+      <a class="contacts__row" href="https://t.me/esolarpowerrus"><svg class="ic"><use href="#i-tg"/></svg>Написать в Telegram</a>
+      <button class="contacts__row" data-open="chat"><svg class="ic"><use href="#i-chat"/></svg>Онлайн-чат</button>
+      <a class="contacts__row" href="#" data-open="order"><svg class="ic"><use href="#i-box"/></svg>Где мой заказ?</a>
+      <button class="contacts__row" data-open="city"><svg class="ic"><use href="#i-pin"/></svg>Ваш город: <b data-city>Владивосток</b></button>
+    </div>
+  </div>
+
+  <div class="drop drop--right" id="drop-account" hidden>
+    <ul class="list list--plain">
+      <li><a href="https://e-solarpower.ru/login/">Войти</a></li>
+      <li><a href="https://e-solarpower.ru/profiles-add/">Регистрация</a></li>
+      <li><a href="https://e-solarpower.ru/orders/">Мои заказы</a></li>
+      <li><a href="#" data-open="order">Где мой заказ?</a></li>
+      <li><a href="https://e-solarpower.ru/compare/">Сравнение</a></li>
+      <li><a href="https://e-solarpower.ru/wishlist/">Избранное</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ============ ПЕРВЫЙ ЭКРАН ============ -->
+<main>
+<section class="hero" id="hero">
+  <div class="hero__media" aria-hidden="true">
+    <video class="hero__video" id="heroVideo" muted playsinline preload="auto"></video>
+  </div>
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <h1 class="hero__title" id="heroTitle">
+    <span class="t1">Свет отключили</span>
+    <span class="t2">А у вас <span class="dash">—</span> <span class="no">нет.</span></span>
+  </h1>
+
+  <div class="hero__bottom">
+    <p class="hero__sub">Солнечные электростанции для дома и бизнеса. <br>Подберём, привезём, установим по всей России.</p>
+    <div class="hero__btns">
+      <a class="btn btn--accent" id="heroCta" href="https://e-solarpower.ru/zayavka-na-raschet-solnechnoy-elektrostancii/"><span class="d-only">Подобрать станцию за 5 вопросов</span><span class="m-only">Подобрать за 5 вопросов</span></a>
+      <button class="btn btn--ghost" data-open-drop="catalog">Каталог</button>
+    </div>
+  </div>
+
+  <button class="replay" id="replay" hidden><svg class="ic ic--s"><use href="#i-replay"/></svg>Посмотреть закат ещё раз</button>
+</section>
+
+<section class="next">
+  <p class="eyebrow">Прототип первого экрана · noise studio</p>
+  <p>Следующие блоки — в работе. Прокрутите страницу вверх-вниз, чтобы увидеть, как ведёт себя шапка.</p>
+</section>
+</main>
+
+<!-- ============ СВЯЗЬ (плавающая кнопка) ============ -->
+<div class="fab" id="fab">
+  <div class="fab__menu" id="fabMenu" hidden>
+    <button class="fab__row" data-open="chat"><svg class="ic"><use href="#i-chat"/></svg>Онлайн-чат</button>
+    <a class="fab__row" href="https://t.me/esolarpowerrus"><svg class="ic"><use href="#i-tg"/></svg>Telegram</a>
+    <a class="fab__row" href="tel:88043334304"><svg class="ic"><use href="#i-phone"/></svg>8 (804) 333-43-04<small>бесплатно</small></a>
+    <button class="fab__row" data-open="callback"><svg class="ic"><use href="#i-phone"/></svg>Перезвоните мне</button>
+  </div>
+  <button class="fab__btn" id="fabBtn" aria-expanded="false" aria-controls="fabMenu"><svg class="ic"><use href="#i-chat"/></svg><span>Связаться</span></button>
+</div>
+
+<!-- ============ МОДАЛКИ ============ -->
+<div class="modal" id="m-search" hidden>
+  <div class="modal__box modal__box--top">
+    <form class="search" action="https://e-solarpower.ru/index.php" method="get" role="search">
+      <input type="hidden" name="dispatch" value="products.search">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <input name="q" type="search" placeholder="Инвертор, LiFePO4, панель 550 Вт…" aria-label="Поиск по каталогу" autocomplete="off">
+      <button class="btn btn--accent btn--sm">Найти</button>
+    </form>
+    <div class="chips">
+      <a href="https://e-solarpower.ru/solar/inverter/hybrid-inv/">Гибридные инверторы</a>
+      <a href="https://e-solarpower.ru/batteries/lifepo4/">Аккумуляторы LiFePO4</a>
+      <a href="https://e-solarpower.ru/solar/solar-panels/mono-panel/">Солнечные панели</a>
+      <a href="https://e-solarpower.ru/ups/sistemy-energobezopasnosti/">ИБП для котла</a>
+      <a href="https://e-solarpower.ru/solar/solnechnye-elektrostancii-dlya-doma-i-dachi/">Готовые станции</a>
+    </div>
+    <button class="modal__x" data-close aria-label="Закрыть"><svg class="ic"><use href="#i-close"/></svg></button>
+  </div>
+</div>
+
+<div class="modal" id="m-callback" hidden>
+  <div class="modal__box">
+    <p class="eyebrow">Обратный звонок</p>
+    <h2 class="modal__h">Оставьте номер — перезвоним</h2>
+    <form class="form" data-fake>
+      <input type="text" placeholder="Как к вам обращаться" aria-label="Имя">
+      <input type="tel" placeholder="+7 (___) ___-__-__" aria-label="Телефон" required>
+      <button class="btn btn--accent btn--block">Жду звонка</button>
+      <small>Ежедневно с 8:00 до 22:00 по Владивостоку</small>
+    </form>
+    <p class="form__ok" hidden>Готово. Менеджер скоро позвонит.<br><small>(прототип: на боевом сайте заявка уйдёт в CRM)</small></p>
+    <button class="modal__x" data-close aria-label="Закрыть"><svg class="ic"><use href="#i-close"/></svg></button>
+  </div>
+</div>
+
+<div class="modal" id="m-order" hidden>
+  <div class="modal__box">
+    <p class="eyebrow">Где мой заказ?</p>
+    <h2 class="modal__h">Статус по номеру заказа</h2>
+    <form class="form" data-fake>
+      <input type="text" placeholder="Номер заказа" aria-label="Номер заказа" required>
+      <input type="text" placeholder="Телефон или e-mail" aria-label="Телефон или e-mail">
+      <button class="btn btn--accent btn--block">Проверить</button>
+    </form>
+    <p class="form__ok" hidden>Прототип: здесь покажем статус и трек-номер.</p>
+    <button class="modal__x" data-close aria-label="Закрыть"><svg class="ic"><use href="#i-close"/></svg></button>
+  </div>
+</div>
+
+<div class="modal" id="m-city" hidden>
+  <div class="modal__box">
+    <p class="eyebrow">Ваш город</p>
+    <h2 class="modal__h">Цены и сроки доставки — для вашего города</h2>
+    <div class="cities">
+      <button>Владивосток</button><button>Хабаровск</button><button>Москва</button><button>Санкт-Петербург</button>
+      <button>Новосибирск</button><button>Екатеринбург</button><button>Краснодар</button><button>Ханты-Мансийск</button>
+    </div>
+    <button class="modal__x" data-close aria-label="Закрыть"><svg class="ic"><use href="#i-close"/></svg></button>
+  </div>
+</div>
+
+<div class="modal" id="m-chat" hidden>
+  <div class="modal__box">
+    <p class="eyebrow">Онлайн-чат</p>
+    <h2 class="modal__h">Здесь будет чат Jivo</h2>
+    <p class="muted">В прототипе не подключаем живой чат компании, чтобы тестовые сообщения не уходили менеджерам. На сайте он откроется по этой же кнопке.</p>
+    <a class="btn btn--ghost btn--block" href="https://t.me/esolarpowerrus">Пока написать в Telegram</a>
+    <button class="modal__x" data-close aria-label="Закрыть"><svg class="ic"><use href="#i-close"/></svg></button>
+  </div>
+</div>
+
+<!-- мобильное меню -->
+<div class="drawer" id="m-drawer" hidden>
+  <div class="drawer__box">
+    <div class="drawer__top">
+      <img src="assets/img/logo.png" width="480" height="116" alt="Технолайн">
+      <button class="tool" data-close aria-label="Закрыть"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <form class="search search--m" action="https://e-solarpower.ru/index.php" method="get" role="search">
+      <input type="hidden" name="dispatch" value="products.search">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <input name="q" type="search" placeholder="Поиск по каталогу" aria-label="Поиск по каталогу">
+    </form>
+    <a class="btn btn--accent btn--block" href="https://e-solarpower.ru/zayavka-na-raschet-solnechnoy-elektrostancii/">Подобрать станцию за 5 вопросов</a>
+    <details class="acc"><summary>Каталог</summary><div class="acc__body" data-clone="catalog"></div></details>
+    <details class="acc"><summary>Калькуляторы</summary><div class="acc__body" data-clone="calc"></div></details>
+    <nav class="drawer__links">
+      <a href="https://e-solarpower.ru/solar/solnechnye-elektrostancii-dlya-doma-i-dachi/">Готовые станции</a>
+      <a href="https://e-solarpower.ru/nashi-raboty">Объекты</a>
+      <a href="https://e-solarpower.ru/montazh-i-ustanovka/">Монтаж</a>
+      <a href="https://e-solarpower.ru/shippay/">Доставка и оплата</a>
+      <a href="https://e-solarpower.ru/o-kompanii/">О компании</a>
+      <a href="https://e-solarpower.ru/discussion/?thread_id=604">Отзывы</a>
+      <a href="https://e-solarpower.ru/optovikam/">Оптовикам</a>
+      <a href="https://e-solarpower.ru/faq/">Блог</a>
+      <a href="https://e-solarpower.ru/contacts/">Контакты</a>
+    </nav>
+    <div class="drawer__grid">
+      <a href="https://e-solarpower.ru/login/"><svg class="ic"><use href="#i-user"/></svg>Кабинет</a>
+      <a href="https://e-solarpower.ru/wishlist/"><svg class="ic"><use href="#i-heart"/></svg>Избранное</a>
+      <a href="https://e-solarpower.ru/compare/"><svg class="ic"><use href="#i-compare"/></svg>Сравнение</a>
+      <a href="#" data-open="order"><svg class="ic"><use href="#i-box"/></svg>Где заказ?</a>
+    </div>
+    <div class="drawer__contacts">
+      <a class="contacts__big" href="tel:88043334304">8 (804) 333-43-04<small>Бесплатно по России · 8:00–22:00</small></a>
+      <button class="contacts__row" data-open="city"><svg class="ic"><use href="#i-pin"/></svg>Ваш город: <b data-city>Владивосток</b></button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>

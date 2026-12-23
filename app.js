@@ -1,0 +1,143 @@
+/* Технолайн — первый экран: видео заката, заголовок, который «живёт» вместе со светом, меню. */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
+  const mqMobile = matchMedia('(max-width:1023px), (max-aspect-ratio:4/5)');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- видео ---------- */
+  const video = $('#heroVideo');
+  const replay = $('#replay');
+  const T = { darkFrom: 2.0, darkTo: 4.6, outage: 7.6, glowPeak: 8.25 };   // секунды ролика
+  const smooth = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+  const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+  const rgb = c => `rgb(${c.join(',')})`;
+  const C = { t1Day: [22, 24, 30], t1Night: [255, 255, 255], t2Day: [200, 108, 20], t2Night: [246, 162, 58] };
+  let tag = null;
+
+  function paint(t) {
+    // днём на светлом небе текст тёмный, в сумерках светлеет; на телефоне текст на тёмном газоне — всегда светлый
+    const night = mqMobile.matches ? 1 : smooth((t - T.darkFrom) / (T.darkTo - T.darkFrom));
+    root.style.setProperty('--t1', rgb(mix(C.t1Day, C.t1Night, night)));
+    root.style.setProperty('--t2', rgb(mix(C.t2Day, C.t2Night, night)));
+    // у соседей гаснет свет — слово «нет.» вспыхивает и остаётся тёплым
+    let g = 0;
+    if (t > T.outage + .3) g = t < T.glowPeak ? smooth((t - T.outage - .3) / (T.glowPeak - T.outage - .3)) : .35 + .65 * (1 - smooth((t - T.glowPeak) / 1.2));
+    root.style.setProperty('--glow', g.toFixed(3));
+  }
+  const finalState = () => paint(99);
+
+  function setVideo() {
+    const m = mqMobile.matches ? 'mobile' : 'desktop';
+    if (m === tag) return; tag = m;
+    if (reduce) { video.removeAttribute('src'); video.poster = `assets/img/poster_${m}.webp`; finalState(); return; }
+    video.poster = `assets/img/first_${m}.webp`;
+    video.innerHTML = `<source src="assets/video/hero_${m}.webm" type="video/webm"><source src="assets/video/hero_${m}.mp4" type="video/mp4">`;
+    video.load();
+    paint(0);
+    const p = video.play();
+    if (p && p.catch) p.catch(() => { video.poster = `assets/img/poster_${m}.webp`; finalState(); });
+  }
+  let raf = 0;
+  const loop = () => { paint(video.currentTime); raf = requestAnimationFrame(loop); };
+  video.addEventListener('play', () => { replay.hidden = true; cancelAnimationFrame(raf); loop(); });
+  video.addEventListener('pause', () => cancelAnimationFrame(raf));
+  video.addEventListener('ended', () => { cancelAnimationFrame(raf); finalState(); replay.hidden = false; });
+  video.addEventListener('error', finalState, true);
+  replay.addEventListener('click', () => { video.currentTime = 0; video.play(); });
+  setVideo();
+  mqMobile.addEventListener('change', setVideo);
+
+  /* ---------- шапка ---------- */
+  const hdr = $('#hdr');
+  const onScroll = () => hdr.classList.toggle('is-solid', scrollY > 12);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  new IntersectionObserver(([e]) => hdr.classList.toggle('show-cta', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' })
+    .observe($('#heroCta'));
+
+  $$('[data-count]').forEach(b => { if (+b.textContent === 0) b.dataset.zero = ''; });
+
+  /* ---------- выпадающие меню ---------- */
+  let openDrop = null, hoverT = 0;
+  function place(drop, trigger) {
+    if (drop.classList.contains('drop--wide')) return;
+    const r = trigger.getBoundingClientRect(), w = drop.offsetWidth;
+    if (drop.classList.contains('drop--right')) drop.style.left = Math.min(innerWidth - w - 16, r.right - w + 8) + 'px';
+    else drop.style.left = Math.max(16, Math.min(innerWidth - w - 16, r.left - 14)) + 'px';
+  }
+  function show(name, trigger) {
+    if (mqMobile.matches) return;
+    const drop = $('#drop-' + name);
+    if (openDrop && openDrop !== drop) hide();
+    drop.hidden = false; place(drop, trigger); openDrop = drop;
+    $$(`[aria-controls="drop-${name}"]`).forEach(b => b.setAttribute('aria-expanded', 'true'));
+  }
+  function hide() {
+    if (!openDrop) return;
+    $$(`[aria-controls="${openDrop.id}"]`).forEach(b => b.setAttribute('aria-expanded', 'false'));
+    openDrop.hidden = true; openDrop = null;
+  }
+  $$('.has-drop').forEach(wrap => {
+    const name = wrap.dataset.drop, btn = $('button', wrap), drop = $('#drop-' + name);
+    btn.addEventListener('click', e => { e.stopPropagation(); openDrop === drop ? hide() : show(name, wrap); });
+    const enter = () => { clearTimeout(hoverT); hoverT = setTimeout(() => show(name, wrap), 120); };
+    const leave = () => { clearTimeout(hoverT); hoverT = setTimeout(() => { if (openDrop === drop) hide(); }, 220); };
+    wrap.addEventListener('mouseenter', enter); wrap.addEventListener('mouseleave', leave);
+    drop.addEventListener('mouseenter', () => clearTimeout(hoverT)); drop.addEventListener('mouseleave', leave);
+  });
+  document.addEventListener('click', e => { if (openDrop && !openDrop.contains(e.target)) hide(); });
+  addEventListener('resize', hide);
+
+  // кнопка «Каталог» на первом экране открывает тот же каталог (на телефоне — меню)
+  $('[data-open-drop="catalog"]').addEventListener('click', e => {
+    e.stopPropagation();
+    if (mqMobile.matches) return openModal('drawer');
+    show('catalog', $('[data-drop="catalog"]'));
+    $('#drop-catalog input[name=q]').focus({ preventScroll: true });
+  });
+
+  /* ---------- модалки и мобильное меню ---------- */
+  let lastFocus = null;
+  function openModal(name) {
+    hide(); closeFab();
+    const m = $('#m-' + name); if (!m) return;
+    $$('.modal:not([hidden]), .drawer:not([hidden])').forEach(x => x.hidden = true);
+    lastFocus = document.activeElement; m.hidden = false; document.body.style.overflow = 'hidden';
+    const f = $('input:not([type=hidden]), button', m); f && f.focus();
+  }
+  function closeModal(m) { m.hidden = true; document.body.style.overflow = ''; lastFocus && lastFocus.focus && lastFocus.focus(); }
+  document.addEventListener('click', e => {
+    const o = e.target.closest('[data-open]');
+    if (o) { e.preventDefault(); return openModal(o.dataset.open); }
+    const c = e.target.closest('[data-close]');
+    if (c) return closeModal(c.closest('.modal, .drawer'));
+    if (e.target.matches('.modal, .drawer')) closeModal(e.target);
+  });
+  addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    hide(); closeFab();
+    $$('.modal:not([hidden]), .drawer:not([hidden])').forEach(closeModal);
+  });
+  $$('form[data-fake]').forEach(f => f.addEventListener('submit', e => {
+    e.preventDefault(); f.hidden = true; f.nextElementSibling.hidden = false;
+  }));
+  // мобильное меню берёт каталог и калькуляторы из десктопных выпадашек — один источник правды
+  $('[data-clone="catalog"]').append($('#drop-catalog .mega__grid').cloneNode(true));
+  $('[data-clone="calc"]').append($('#drop-calc .list').cloneNode(true));
+
+  // город
+  const setCity = c => { $$('[data-city]').forEach(x => x.textContent = c); $$('.cities button').forEach(b => b.classList.toggle('on', b.textContent === c)); };
+  setCity(localStorage.getItem('city') || 'Владивосток');
+  $$('.cities button').forEach(b => b.addEventListener('click', () => {
+    localStorage.setItem('city', b.textContent); setCity(b.textContent); closeModal($('#m-city'));
+  }));
+
+  /* ---------- плавающая кнопка связи ---------- */
+  const fabBtn = $('#fabBtn'), fabMenu = $('#fabMenu');
+  function closeFab() { fabMenu.hidden = true; fabBtn.setAttribute('aria-expanded', 'false'); }
+  fabBtn.addEventListener('click', e => {
+    e.stopPropagation(); const open = fabMenu.hidden; fabMenu.hidden = !open; fabBtn.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('#fab')) closeFab(); });
+})();
