@@ -9,7 +9,7 @@
   /* ---------- видео ---------- */
   const video = $('#heroVideo');
   const replay = $('#replay');
-  const T = { darkFrom: 2.0, darkTo: 4.6, outage: 7.6, glowPeak: 8.25 };   // секунды ролика
+  const T = { darkFrom: 0.6, darkTo: 1.55, outage: 2.9, glowPeak: 3.4 };   // секунды ролика
   const smooth = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
   const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
   const rgb = c => `rgb(${c.join(',')})`;
@@ -23,7 +23,7 @@
     root.style.setProperty('--t2', rgb(mix(C.t2Day, C.t2Night, night)));
     // у соседей гаснет свет — слово «нет.» вспыхивает и остаётся тёплым
     let g = 0;
-    if (t > T.outage + .3) g = t < T.glowPeak ? smooth((t - T.outage - .3) / (T.glowPeak - T.outage - .3)) : .35 + .65 * (1 - smooth((t - T.glowPeak) / 1.2));
+    if (t > T.outage + .27) g = t < T.glowPeak ? smooth((t - T.outage - .27) / (T.glowPeak - T.outage - .27)) : .35 + .65 * (1 - smooth((t - T.glowPeak) / .9));
     root.style.setProperty('--glow', g.toFixed(3));
   }
   const finalState = () => paint(99);
@@ -31,13 +31,13 @@
   function setVideo() {
     const m = mqMobile.matches ? 'mobile' : 'desktop';
     if (m === tag) return; tag = m;
-    if (reduce) { video.removeAttribute('src'); video.poster = `assets/img/poster_${m}.webp`; finalState(); return; }
-    video.poster = `assets/img/first_${m}.webp`;
-    video.innerHTML = `<source src="assets/video/hero_${m}.webm" type="video/webm"><source src="assets/video/hero_${m}.mp4" type="video/mp4">`;
+    if (reduce) { video.removeAttribute('src'); video.poster = `assets/img/poster_${m}.webp?v=2`; finalState(); return; }
+    video.poster = `assets/img/first_${m}.webp?v=2`;
+    video.innerHTML = `<source src="assets/video/hero_${m}.webm?v=2" type="video/webm"><source src="assets/video/hero_${m}.mp4?v=2" type="video/mp4">`;
     video.load();
     paint(0);
     const p = video.play();
-    if (p && p.catch) p.catch(() => { video.poster = `assets/img/poster_${m}.webp`; finalState(); });
+    if (p && p.catch) p.catch(() => { video.poster = `assets/img/poster_${m}.webp?v=2`; finalState(); });
   }
   let raf = 0;
   const loop = () => { paint(video.currentTime); raf = requestAnimationFrame(loop); };
