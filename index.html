@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/first_desktop.webp?v=3" media="(min-aspect-ratio: 4/5)">
 <link rel="preload" as="image" href="assets/img/first_mobile.webp?v=3" media="(max-aspect-ratio: 4/5)">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 
@@ -193,16 +193,18 @@
   </div>
   <div class="hero__shade" aria-hidden="true"></div>
 
-  <h1 class="hero__title" id="heroTitle">
-    <span class="t1">Свет отключили</span>
-    <span class="t2">А у вас <span class="dash">—</span> <span class="no">нет.</span></span>
-  </h1>
-
-  <div class="hero__bottom">
-    <p class="hero__sub">Солнечные электростанции для дома и бизнеса. <br>Подберём, привезём, установим по всей России.</p>
-    <div class="hero__btns">
-      <a class="btn btn--accent" id="heroCta" href="https://e-solarpower.ru/zayavka-na-raschet-solnechnoy-elektrostancii/"><span class="d-only">Подобрать станцию за 5 вопросов</span><span class="m-only">Подобрать за 5 вопросов</span></a>
-      <button class="btn btn--ghost" data-open-drop="catalog">Каталог</button>
+  <div class="hero__copy">
+    <h1 class="hero__title" id="heroTitle">
+      <span class="t1">Свет отключили</span>
+      <span class="t2">А у вас <span class="dash">-</span> <span class="no">нет.</span></span>
+    </h1>
+    <div class="hero__bottom">
+      <p class="hero__sub">Солнечные электростанции для дома и бизнеса. <br>Подберём, привезём, установим по всей России.</p>
+      <div class="hero__btns">
+        <a class="btn btn--accent" id="heroCta" href="https://e-solarpower.ru/zayavka-na-raschet-solnechnoy-elektrostancii/">Подобрать станцию за 5 вопросов</a>
+        <button class="btn btn--ghost" data-open-drop="catalog">Каталог</button>
+        <button class="hero__talk m-only" id="heroTalk" type="button"><svg class="ic"><use href="#i-chat"/></svg><span>Связаться с нами</span></button>
+      </div>
     </div>
   </div>
 
@@ -336,6 +338,6 @@
   </div>
 </div>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

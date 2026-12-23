@@ -10,7 +10,7 @@
   /* ---------- видео ---------- */
   const video = $('#heroVideo');
   const replay = $('#replay');
-  const hero = $('#hero'), media = $('.hero__media'), title = $('#heroTitle');
+  const hero = $('#hero'), media = $('.hero__media'), title = $('#heroTitle'), copy = $('.hero__copy');
   const T = { darkFrom: 0.6, darkTo: 1.55, outage: 2.9, glowPeak: 3.4 };   // секунды ролика
   const smooth = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
   const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
@@ -20,12 +20,14 @@
 
   // пишем переменные только в заголовок и только когда значение реально поменялось — без пересчёта стилей всей страницы
   const prev = {};
-  const setVar = (k, v) => { if (prev[k] !== v) { prev[k] = v; title.style.setProperty(k, v); } };
+  const setVar = (k, v) => { if (prev[k] !== v) { prev[k] = v; copy.style.setProperty(k, v); } };
   function paint(t) {
-    // днём на светлом небе текст тёмный, в сумерках светлеет; на телефоне текст на тёмном газоне — всегда светлый
+    // днём на светлом небе текст тёмный, в сумерках светлеет; на телефоне над текстом тёмная растяжка — он всегда светлый
     const night = mqMobile.matches ? 1 : smooth((t - T.darkFrom) / (T.darkTo - T.darkFrom));
     setVar('--t1', rgb(mix(C.t1Day, C.t1Night, night)));
     setVar('--t2', rgb(mix(C.t2Day, C.t2Night, night)));
+    setVar('--sub', `rgba(${mix([28, 30, 36], [255, 255, 255], night).join(',')},${(.92 - .04 * night).toFixed(2)})`);
+    setVar('--subsh', `rgba(${night > .5 ? '0,0,0' : '255,240,225'},${(.55 * Math.abs(night * 2 - 1)).toFixed(2)})`);
     // у соседей гаснет свет — слово «нет.» вспыхивает и остаётся тёплым
     let g = 0;
     if (t > T.outage + .27) g = t < T.glowPeak ? smooth((t - T.outage - .27) / (T.glowPeak - T.outage - .27)) : .35 + .65 * (1 - smooth((t - T.glowPeak) / .9));
@@ -33,26 +35,27 @@
   }
   const finalState = () => paint(99);
 
-  // на телефоне поднимаем картинку так, чтобы дом и шкаф стояли над текстом, а текст лежал на газоне
+  // на телефоне текст стоит наверху, а картинку опускаем так, чтобы крыша дома начиналась под кнопками
   function fitMedia() {
-    if (!mqMobile.matches || !mqTall.matches) { media.style.transform = ''; return; }
+    if (!mqMobile.matches || !mqTall.matches) { media.style.transform = ''; media.style.removeProperty('--fade'); return; }
     const W = hero.clientWidth, H = hero.clientHeight, vh = Math.max(H, W * 1920 / 1080);
-    const ground = (H - vh) / 2 + 0.665 * vh;                       // где кончаются дом, шкаф и опоры панелей
-    const textTop = title.getBoundingClientRect().top - hero.getBoundingClientRect().top;
-    const shift = Math.max(-0.3 * H, Math.min(0, textTop + 6 - ground));
+    const roof = (H - vh) / 2 + 0.275 * vh;                         // верх крыши в кадре
+    const textBottom = copy.getBoundingClientRect().bottom - hero.getBoundingClientRect().top;
+    const shift = Math.max(0, Math.min(0.32 * H, textBottom + 26 - roof));
     media.style.transform = shift ? `translate3d(0,${Math.round(shift)}px,0)` : '';
+    media.style.setProperty('--fade', Math.round(Math.min(220, 60 + shift * 0.6)) + 'px');
   }
 
   function setVideo() {
     const m = mqTall.matches ? 'mobile' : 'desktop';
     if (m === tag) return; tag = m;
-    if (reduce) { video.removeAttribute('src'); video.poster = `assets/img/poster_${m}.webp?v=3`; finalState(); return; }
-    video.poster = `assets/img/first_${m}.webp?v=3`;
-    video.innerHTML = `<source src="assets/video/hero_${m}.webm?v=3" type="video/webm"><source src="assets/video/hero_${m}.mp4?v=3" type="video/mp4">`;
+    if (reduce) { video.removeAttribute('src'); video.poster = `assets/img/poster_${m}.webp?v=4`; finalState(); return; }
+    video.poster = `assets/img/first_${m}.webp?v=4`;
+    video.innerHTML = `<source src="assets/video/hero_${m}.webm?v=4" type="video/webm"><source src="assets/video/hero_${m}.mp4?v=4" type="video/mp4">`;
     video.load();
     paint(0);
     const p = video.play();
-    if (p && p.catch) p.catch(() => { video.poster = `assets/img/poster_${m}.webp?v=3`; finalState(); });
+    if (p && p.catch) p.catch(() => { video.poster = `assets/img/poster_${m}.webp?v=4`; finalState(); });
   }
   let raf = 0, heroVisible = true;
   const loop = () => { paint(video.currentTime); raf = heroVisible ? requestAnimationFrame(loop) : 0; };
@@ -74,7 +77,7 @@
   const hdr = $('#hdr');
   const onScroll = () => hdr.classList.toggle('is-solid', scrollY > 12);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  new IntersectionObserver(([e]) => hdr.classList.toggle('show-cta', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' })
+  new IntersectionObserver(([e]) => { hdr.classList.toggle('show-cta', !e.isIntersecting); root.classList.toggle('past-hero', !e.isIntersecting); }, { rootMargin: '-80px 0px 0px 0px' })
     .observe($('#heroCta'));
 
   $$('[data-count]').forEach(b => { if (+b.textContent === 0) b.dataset.zero = ''; });
@@ -159,7 +162,11 @@
 
   /* ---------- плавающая кнопка связи ---------- */
   const fabBtn = $('#fabBtn'), fabMenu = $('#fabMenu');
-  function closeFab() { fabMenu.hidden = true; fabBtn.setAttribute('aria-expanded', 'false'); }
+  function closeFab() { fabMenu.hidden = true; fabBtn.setAttribute('aria-expanded', 'false'); root.classList.remove('fab-on'); }
+  // «Связаться с нами» в первом экране на телефоне открывает то же меню связи
+  $('#heroTalk').addEventListener('click', e => {
+    e.stopPropagation(); root.classList.add('fab-on'); fabMenu.hidden = false; fabBtn.setAttribute('aria-expanded', 'true');
+  });
   fabBtn.addEventListener('click', e => {
     e.stopPropagation(); const open = fabMenu.hidden; fabMenu.hidden = !open; fabBtn.setAttribute('aria-expanded', String(open));
   });
