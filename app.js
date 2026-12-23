@@ -46,13 +46,13 @@
   function setVideo() {
     const m = mqTall.matches ? 'mobile' : 'desktop';
     if (m === tag) return; tag = m;
-    if (reduce) { video.removeAttribute('src'); video.poster = `assets/img/poster_${m}.webp?v=2`; finalState(); return; }
-    video.poster = `assets/img/first_${m}.webp?v=2`;
-    video.innerHTML = `<source src="assets/video/hero_${m}.webm?v=2" type="video/webm"><source src="assets/video/hero_${m}.mp4?v=2" type="video/mp4">`;
+    if (reduce) { video.removeAttribute('src'); video.poster = `assets/img/poster_${m}.webp?v=3`; finalState(); return; }
+    video.poster = `assets/img/first_${m}.webp?v=3`;
+    video.innerHTML = `<source src="assets/video/hero_${m}.webm?v=3" type="video/webm"><source src="assets/video/hero_${m}.mp4?v=3" type="video/mp4">`;
     video.load();
     paint(0);
     const p = video.play();
-    if (p && p.catch) p.catch(() => { video.poster = `assets/img/poster_${m}.webp?v=2`; finalState(); });
+    if (p && p.catch) p.catch(() => { video.poster = `assets/img/poster_${m}.webp?v=3`; finalState(); });
   }
   let raf = 0, heroVisible = true;
   const loop = () => { paint(video.currentTime); raf = heroVisible ? requestAnimationFrame(loop) : 0; };
@@ -61,6 +61,7 @@
   video.addEventListener('pause', () => cancelAnimationFrame(raf));
   video.addEventListener('ended', () => { cancelAnimationFrame(raf); finalState(); replay.hidden = false; });
   video.addEventListener('error', finalState, true);
+  video.addEventListener('seeked', () => paint(video.currentTime));
   replay.addEventListener('click', () => { video.currentTime = 0; video.play(); });
   new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; heroVisible ? start() : cancelAnimationFrame(raf); }).observe(hero);
   setVideo();
