@@ -64,10 +64,10 @@
     const m = mqTall.matches ? 'mobile' : 'desktop';
     if (m === tag) return; tag = m;
     video.classList.remove('is-on');
-    const fallback = () => { still.src = `assets/img/poster_${m}.webp?v=8`; video.classList.remove('is-on'); finalState(); };
+    const fallback = () => { still.src = `assets/img/poster_${m}.webp?v=9`; video.classList.remove('is-on'); finalState(); };
     if (reduce) { video.removeAttribute('src'); video.innerHTML = ''; fallback(); return; }
-    still.src = `assets/img/first_${m}.webp?v=8`;
-    video.innerHTML = `<source src="assets/video/hero_${m}.webm?v=8" type="video/webm"><source src="assets/video/hero_${m}.mp4?v=8" type="video/mp4">`;
+    still.src = `assets/img/first_${m}.webp?v=9`;
+    video.innerHTML = `<source src="assets/video/hero_${m}.webm?v=9" type="video/webm"><source src="assets/video/hero_${m}.mp4?v=9" type="video/mp4">`;
     video.load();
     paint(0);
     const p = video.play();
@@ -79,7 +79,7 @@
   video.addEventListener('play', () => { replay.hidden = true; start(); });
   video.addEventListener('pause', () => cancelAnimationFrame(raf));
   video.addEventListener('ended', () => { cancelAnimationFrame(raf); finalState(); replay.hidden = false; });
-  video.addEventListener('error', () => { video.classList.remove('is-on'); still.src = `assets/img/poster_${tag}.webp?v=8`; finalState(); }, true);
+  video.addEventListener('error', () => { video.classList.remove('is-on'); still.src = `assets/img/poster_${tag}.webp?v=9`; finalState(); }, true);
   video.addEventListener('seeked', () => paint(video.currentTime));
   replay.addEventListener('click', () => { video.currentTime = 0; video.play(); });
   new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; heroVisible ? start() : cancelAnimationFrame(raf); }).observe(hero);
