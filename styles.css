@@ -123,7 +123,7 @@ input{font:inherit;color:inherit}
 .hero__media{position:absolute;inset:0;z-index:-2}
 .hero__media::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:22%;background:linear-gradient(rgba(6,8,13,0),#06080d);pointer-events:none}
 .hero__still,.hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
-.hero__video{opacity:0}
+.hero__video{opacity:0;transition:opacity .9s ease}
 .hero__video.is-on{opacity:1}
 .hero__shade{position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:linear-gradient(0deg,rgba(3,5,9,.38) 0%,rgba(3,5,9,0) 24%)}

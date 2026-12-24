@@ -64,7 +64,7 @@
     const m = mqTall.matches ? 'mobile' : 'desktop';
     if (m === tag) return; tag = m;
     video.classList.remove('is-on');
-    const fallback = () => { still.src = `assets/img/poster_${m}.webp?v=9`; video.classList.remove('is-on'); finalState(); };
+    const fallback = () => { still.src = m === 'desktop' ? FINAL : `assets/img/poster_${m}.webp?v=9`; video.classList.remove('is-on'); finalState(); };
     if (reduce) { video.removeAttribute('src'); video.innerHTML = ''; fallback(); return; }
     still.src = `assets/img/first_${m}.webp?v=9`;
     video.innerHTML = `<source src="assets/video/hero_${m}.webm?v=9" type="video/webm"><source src="assets/video/hero_${m}.mp4?v=9" type="video/mp4">`;
@@ -78,10 +78,20 @@
   const start = () => { cancelAnimationFrame(raf); if (!video.paused && heroVisible) loop(); };
   video.addEventListener('play', () => { replay.hidden = true; start(); });
   video.addEventListener('pause', () => cancelAnimationFrame(raf));
-  video.addEventListener('ended', () => { cancelAnimationFrame(raf); finalState(); replay.hidden = false; });
+  // в конце ролика на компьютере — плавный переход на тот же кадр в 4K (видео 1920 на Retina мылится)
+  const FINAL = 'assets/img/final_desktop.webp?v=1';
+  let finalImg = null;
+  const preloadFinal = () => { if (tag !== 'desktop' || finalImg) return; finalImg = new Image(); finalImg.decoding = 'async'; finalImg.src = FINAL; };
+  video.addEventListener('playing', () => setTimeout(preloadFinal, 600));
+  const toFinal = () => {
+    if (tag !== 'desktop' || !finalImg) return;
+    const go = () => { still.src = FINAL; (still.decode ? still.decode() : Promise.resolve()).then(() => video.classList.remove('is-on'), () => {}); };
+    finalImg.complete && finalImg.naturalWidth ? go() : finalImg.addEventListener('load', go, { once: true });
+  };
+  video.addEventListener('ended', () => { cancelAnimationFrame(raf); finalState(); replay.hidden = false; toFinal(); });
   video.addEventListener('error', () => { video.classList.remove('is-on'); still.src = `assets/img/poster_${tag}.webp?v=9`; finalState(); }, true);
   video.addEventListener('seeked', () => paint(video.currentTime));
-  replay.addEventListener('click', () => { video.currentTime = 0; video.play(); });
+  replay.addEventListener('click', () => { still.src = `assets/img/first_${tag}.webp?v=9`; video.currentTime = 0; video.play(); });
   new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; heroVisible ? start() : cancelAnimationFrame(raf); }).observe(hero);
   setVideo();
   const onLayout = () => { setVideo(); paint(video.currentTime || 0); fitMedia(true); };
