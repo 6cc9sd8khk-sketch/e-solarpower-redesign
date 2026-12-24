@@ -61,7 +61,7 @@ input{font:inherit;color:inherit}
 .hdr__right{display:flex;align-items:center;gap:clamp(12px,1.4vw,28px)}
 .phone{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}
 .phone__num{font-size:clamp(14px,.85vw,16px);font-weight:600;white-space:nowrap}
-.phone__sub{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);padding:2px 0}
+.phone__sub{white-space:nowrap;display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);padding:2px 0}
 .phone__sub:hover{color:#fff}
 
 .tools{display:flex;align-items:center;gap:2px}
@@ -220,6 +220,14 @@ input{font:inherit;color:inherit}
 .drawer__contacts .contacts__row{padding-left:0}
 
 /* ---------- адаптив: пункты меню уходят в «Ещё» по приоритету ---------- */
+/* компьютер: расположение по макету из Figma (24.12) */
+@media (min-width:1024px) and (min-aspect-ratio:801/1000){
+  .hero__title{margin-bottom:clamp(34px,5.47vh,64px)}
+  .hero__title .t1{position:relative;top:.106em}
+  .hero__title .dash{margin-left:-.17em}
+  .hero__sub{line-height:1.4;margin-bottom:clamp(20px,2.7vh,31px)}
+  .fab{right:calc(var(--pad) + 9px)}
+}
 @media (max-width:1599px){
   .nav .p2{display:none}
   .drop .m-p2{display:block}
@@ -227,7 +235,7 @@ input{font:inherit;color:inherit}
 @media (max-width:1279px){
   .nav .p3{display:none}
   .drop .m-p3{display:block}
-  .phone__sub{display:none}
+  .phone__sub{white-space:nowrap;display:none}
   .mega__grid{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:1100px){
