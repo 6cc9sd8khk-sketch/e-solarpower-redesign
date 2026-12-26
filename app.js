@@ -38,22 +38,28 @@
   // на телефоне текст стоит наверху, а картинку опускаем так, чтобы крыша дома начиналась под кнопками.
   // Считаем по раскладке (offsetTop/offsetHeight), а не по экрану: анимация появления текста не сбивает расчёт.
   // Пересчитываем только при смене ширины (поворот телефона), а не когда браузер прячет адресную строку.
-  let fitW = 0, fitShift = -1;
+  let fitW = 0;
+  // телефонное видео 1080×2520: сверху достроено небо (600 px), дом стоит в нижних 1920 px.
+  // Ставим кадр так, чтобы крыша была под текстом, а небо доходило до верха экрана — без пустых полос.
+  const SKY = 600, FW = 1080, FH = 1920;
   function fitMedia(force) {
+    const still = $('#heroStill');
     if (!mqMobile.matches || !mqTall.matches) {
-      fitW = 0; fitShift = -1; media.style.transform = ''; media.style.removeProperty('--fade'); root.style.removeProperty('--hero-h'); return;
+      fitW = 0; media.style.transform = ''; media.style.removeProperty('--fade'); root.style.removeProperty('--hero-h');
+      still.style.cssText = ''; video.style.cssText = ''; return;
     }
     if (!force && innerWidth === fitW) return;
     fitW = innerWidth;
     root.style.setProperty('--hero-h', Math.max(560, innerHeight) + 'px');
-    const W = hero.clientWidth, H = hero.clientHeight, vh = Math.max(H, W * 1920 / 1080);
-    const roof = (H - vh) / 2 + 0.275 * vh;                         // верх крыши в кадре
+    const W = hero.clientWidth, H = hero.clientHeight, s = Math.max(W / FW, H / FH);
+    const top0 = (H - FH * s) / 2;
+    const roof = top0 + 0.275 * FH * s;                              // верх крыши в кадре
     const textBottom = copy.offsetTop + copy.offsetHeight;
     const shift = Math.round(Math.max(0, Math.min(0.32 * H, textBottom + 26 - roof)));
-    if (shift === fitShift) return;
-    fitShift = shift;
-    media.style.transform = shift ? `translate3d(0,${shift}px,0)` : '';
-    media.style.setProperty('--fade', Math.round(Math.min(220, 60 + shift * 0.6)) + 'px');
+    const top = Math.min(0, top0 + shift - SKY * s);
+    const css = `inset:auto;left:${((W - FW * s) / 2).toFixed(1)}px;top:${top.toFixed(1)}px;width:${(FW * s).toFixed(1)}px;height:${((FH + SKY) * s).toFixed(1)}px;object-fit:fill`;
+    still.style.cssText = css; video.style.cssText = css;
+    media.style.transform = ''; media.style.removeProperty('--fade');
   }
 
   // под видео лежит картинка того же кадра и того же размера: пока видео грузится — видна она, без скачков масштаба
@@ -64,10 +70,10 @@
     const m = mqTall.matches ? 'mobile' : 'desktop';
     if (m === tag) return; tag = m;
     video.classList.remove('is-on');
-    const fallback = () => { still.src = m === 'desktop' ? FINAL : `assets/img/poster_${m}.webp?v=9`; video.classList.remove('is-on'); finalState(); };
+    const fallback = () => { still.src = m === 'desktop' ? FINAL : `assets/img/poster_${m}.webp?v=10`; video.classList.remove('is-on'); finalState(); };
     if (reduce) { video.removeAttribute('src'); video.innerHTML = ''; fallback(); return; }
-    still.src = `assets/img/first_${m}.webp?v=9`;
-    video.innerHTML = `<source src="assets/video/hero_${m}.webm?v=9" type="video/webm"><source src="assets/video/hero_${m}.mp4?v=9" type="video/mp4">`;
+    still.src = `assets/img/first_${m}.webp?v=10`;
+    video.innerHTML = `<source src="assets/video/hero_${m}.webm?v=10" type="video/webm"><source src="assets/video/hero_${m}.mp4?v=10" type="video/mp4">`;
     video.load();
     paint(0);
     const p = video.play();
@@ -89,9 +95,9 @@
     finalImg.complete && finalImg.naturalWidth ? go() : finalImg.addEventListener('load', go, { once: true });
   };
   video.addEventListener('ended', () => { cancelAnimationFrame(raf); finalState(); replay.hidden = false; toFinal(); });
-  video.addEventListener('error', () => { video.classList.remove('is-on'); still.src = `assets/img/poster_${tag}.webp?v=9`; finalState(); }, true);
+  video.addEventListener('error', () => { video.classList.remove('is-on'); still.src = `assets/img/poster_${tag}.webp?v=10`; finalState(); }, true);
   video.addEventListener('seeked', () => paint(video.currentTime));
-  replay.addEventListener('click', () => { still.src = `assets/img/first_${tag}.webp?v=9`; video.currentTime = 0; video.play(); });
+  replay.addEventListener('click', () => { still.src = `assets/img/first_${tag}.webp?v=10`; video.currentTime = 0; video.play(); });
   new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; heroVisible ? start() : cancelAnimationFrame(raf); }).observe(hero);
   setVideo();
   const onLayout = () => { setVideo(); paint(video.currentTime || 0); fitMedia(true); };
